@@ -5,6 +5,7 @@ from datetime import datetime
 from dotenv import load_dotenv
 from tavily import TavilyClient
 from google import genai
+import streamlit as st
 
 # =====================================
 # 1. CONFIGURATION
@@ -12,11 +13,17 @@ from google import genai
 
 load_dotenv()
 
-TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+def get_api_key(key):
+    try:
+        return st.secrets[key]
+    except Exception:
+        return os.getenv(key)
+
+
+TAVILY_API_KEY = get_api_key("TAVILY_API_KEY")
+GEMINI_API_KEY = get_api_key("GEMINI_API_KEY")
 
 MODEL_NAME = "gemini-3.5-flash-lite"
-
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s"
