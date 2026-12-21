@@ -1,0 +1,9 @@
+streamlit
+tavily-python
+google-genai
+python-dotenv
+reportlab
+python-docx
+pypdf
+streamlit-mic-recorder
+gTTS
